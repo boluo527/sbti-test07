@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 简易15题性格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .desc {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        .q-title {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .option {
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        button {
+            display: block;
+            width: 100%;
+            height: 45px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #ecf0f1;
+            display: none;
+        }
+        .type-name {
+            font-size: 22px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MBTI 简易性格测试（15题）</h1>
+        <p class="desc">请根据真实想法选择答案，完成后点击「查看结果」获取你的MBTI类型</p>
+
+        <form id="testForm">
+            <!-- 题目1 -->
+            <div class="question">
+                <p class="q-title">1. 休息时，你更倾向于？</p>
+                <div class="option"><input type="radio" name="q1" value="E" required> A. 和朋友聚会、外出活动</div>
+                <div class="option"><input type="radio" name="q1" value="I"> B. 独处、看书/追剧/发呆</div>
+            </div>
+            <!-- 题目2 -->
+            <div class="question">
+                <p class="q-title">2. 遇到新朋友，你通常？</p>
+                <div class="option"><input type="radio" name="q2" value="E" required> A. 主动搭话，快速熟悉</div>
+                <div class="option"><input type="radio" name="q2" value="I"> B. 被动等待，慢慢接触</div>
+            </div>
+            <!-- 题目3 -->
+            <div class="question">
+                <p class="q-title">3. 接收信息时，你更关注？</p>
+                <div class="option"><input type="radio" name="q3" value="S" required> A. 实际细节、当下事实</div>
+                <div class="option"><input type="radio" name="q3" value="N"> B. 联想想象、未来可能性</div>
+            </div>
+            <!-- 题目4 -->
+            <div class="question">
+                <p class="q-title">4. 做事风格更偏向？</p>
+                <div class="option"><input type="radio" name="q4" value="S" required> A. 按经验、脚踏实地</div>
+                <div class="option"><input type="radio" name="q4" value="N"> B. 靠灵感、大胆创新</div>
+            </div>
+            <!-- 题目5 -->
+            <div class="question">
+                <p class="q-title">5. 做决定时，优先考虑？</p>
+                <div class="option"><input type="radio" name="q5" value="T" required> A. 客观道理、公平逻辑</div>
+                <div class="option"><input type="radio" name="q5" value="F"> B. 他人感受、人情氛围</div>
+            </div>
+            <!-- 题目6 -->
+            <div class="question">
+                <p class="q-title">6. 发生矛盾，你会？</p>
+                <div class="option"><input type="radio" name="q6" value="T" required> A. 就事论事，分清对错</div>
+                <div class="option"><input type="radio" name="q6" value="F"> B. 缓和气氛，照顾情绪</div>
+            </div>
+            <!-- 题目7 -->
+            <div class="question">
+                <p class="q-title">7. 生活安排更喜欢？</p>
+                <div class="option"><input type="radio" name="q7" value="J" required> A. 制定计划，按部就班</div>
+                <div class="option"><input type="radio" name="q7" value="P"> B. 随性而为，灵活变动</div>
+            </div>
+            <!-- 题目8 -->
+            <div class="question">
+                <p class="q-title">8. 任务截止前，你习惯？</p>
+                <div class="option"><input type="radio" name="q8" value="J" required> A. 提前完成，不留拖延</div>
+                <div class="option"><input type="radio" name="q8" value="P"> B. 临近截止，效率更高</div>
+            </div>
+            <!-- 题目9 -->
+            <div class="question">
+                <p class="q-title">9. 分享想法时，你？</p>
+                <div class="option"><input type="radio" name="q9" value="E" required> A. 边说边想，乐于表达</div>
+                <div class="option"><input type="radio" name="q9" value="I"> B. 想好再说，言简意赅</div>
+            </div>
+            <!-- 题目10 -->
+            <div class="question">
+                <p class="q-title">10. 看待一件事物，你首先想到？</p>
+                <div class="option"><input type="radio" name="q10" value="S" required> A. 它的实际用途、现状</div>
+                <div class="option"><input type="radio" name="q10" value="N"> B. 它的深层含义、延伸可能</div>
+            </div>
+            <!-- 题目11 -->
+            <div class="question">
+                <p class="q-title">11. 评价他人，你更看重？</p>
+                <div class="option"><input type="radio" name="q11" value="T" required> A. 能力、做事结果</div>
+                <div class="option"><input type="radio" name="q11" value="F"> B. 人品、相处态度</div>
+            </div>
+            <!-- 题目12 -->
+            <div class="question">
+                <p class="q-title">12. 外出出行，你偏好？</p>
+                <div class="option"><input type="radio" name="q12" value="J" required> A. 提前做好攻略路线</div>
+                <div class="option"><input type="radio" name="q12" value="P"> B. 走到哪玩到哪</div>
+            </div>
+            <!-- 题目13 -->
+            <div class="question">
+                <p class="q-title">13. 情绪低落时，你会？</p>
+                <div class="option"><input type="radio" name="q13" value="E" required> A. 找人倾诉、外出散心</div>
+                <div class="option"><input type="radio" name="q13" value="I"> B. 独自消化、自我调节</div>
+            </div>
+            <!-- 题目14 -->
+            <div class="question">
+                <p class="q-title">14. 学习新技能，你？</p>
+                <div class="option"><input type="radio" name="q14" value="S" required> A. 专注实操、一步步练习</div>
+                <div class="option"><input type="radio" name="q14" value="N"> B. 先理解原理、举一反三</div>
+            </div>
+            <!-- 题目15 -->
+            <div class="question">
+                <p class="q-title">15. 团队合作中，你更适应？</p>
+                <div class="option"><input type="radio" name="q15" value="T" required> A. 规则清晰、分工明确</div>
+                <div class="option"><input type="radio" name="q15" value="F"> B. 氛围融洽、自由沟通</div>
+            </div>
+
+            <button type="submit">查看我的MBTI结果</button>
+        </form>
+
+        <!-- 结果展示区域 -->
+        <div id="result">
+            <div class="type-name" id="typeCode"></div>
+            <div id="typeDesc"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('testForm');
+        const resultBox = document.getElementById('result');
+        const typeCode = document.getElementById('typeCode');
+        const typeDesc = document.getElementById('typeDesc');
+
+        // MBTI 类型解析库
+        const mbtiInfo = {
+            "ISTJ": "ISTJ 物流师：严谨务实、责任感强，注重规则与细节，踏实可靠，擅长执行落地。",
+            "ISFJ": "ISFJ 守卫者：温柔体贴、乐于助人，善于照顾他人，细心耐心，重视人际和谐。",
+            "INFJ": "INFJ 提倡者：富有洞察力、理想主义，心思细腻，擅长思考深层价值，共情力极强。",
+            "INTJ": "INTJ 建筑师：逻辑缜密、独立聪慧，善于规划布局，追求创新与长远目标。",
+            "ISTP": "ISTP 手艺人：冷静理性、动手能力强，随性洒脱，擅长临场解决实际问题。",
+            "ISFP": "ISFP 探险家：温和感性、热爱生活，崇尚自由，擅长感知美好，低调内敛。",
+            "INFP": "INFP 调停者：纯粹理想、内心丰富，共情善良，坚持自我价值观，向往自由。",
+            "INTP": "INTP 逻辑学家：思维发散、酷爱思考，好奇心强，擅长钻研理论与逻辑。",
+            "ESTP": "ESTP 企业家：热情外向、行动派，擅长社交与应变，喜欢新鲜挑战。",
+            "ESFP": "ESFP 表演者：活泼开朗、乐观有趣，享受当下，擅长带动氛围、与人相处。",
+            "ENFP": "ENFP 竞选者：热情创意、脑洞大开，善于交际，热爱探索新鲜事物与人脉。",
+            "ENTP": "ENTP 辩论家：思维敏捷、口才出众，喜欢思辨挑战，创意十足。",
+            "ESTJ": "ESTJ 总经理：干练强势、组织能力强，守秩序、有领导力，务实高效。",
+            "ESFJ": "ESFJ 执政官：热情友善、擅长社交，重视集体与他人感受，人缘极佳。",
+            "ENFJ": "ENFJ 主人公：暖心领袖、感染力强，善于引导他人，乐于奉献、共情满分。",
+            "ENTJ": "ENTJ 指挥官：自信果断、领导力突出，目标感强，擅长统筹与决策。"
+        };
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let E = 0, I = 0, S = 0, N = 0, T = 0, F = 0, J = 0, P = 0;
+            const radios = document.querySelectorAll('input[type="radio"]:checked');
+
+            // 统计选项
+            radios.forEach(radio => {
+                switch(radio.value) {
+                    case 'E': E++; break;
+                    case 'I': I++; break;
+                    case 'S': S++; break;
+                    case 'N': N++; break;
+                    case 'T': T++; break;
+                    case 'F': F++; break;
+                    case 'J': J++; break;
+                    case 'P': P++; break;
+                }
+            });
+
+            // 判定四个维度
+            let dim1 = E >= I ? 'E' : 'I';
+            let dim2 = S >= N ? 'S' : 'N';
+            let dim3 = T >= F ? 'T' : 'F';
+            let dim4 = J >= P ? 'J' : 'P';
+            const resType = dim1 + dim2 + dim3 + dim4;
+
+            // 展示结果
+            typeCode.innerText = `你的MBTI类型：${resType}`;
+            typeDesc.innerText = mbtiInfo[resType];
+            resultBox.style.display = 'block';
+            // 滚动到结果区域
+            resultBox.scrollIntoView({behavior: "smooth"});
+        });
+    </script>
+</body>
+</html>
